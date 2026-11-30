@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Checkout | Nexora{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="auth-card" id="checkoutCard"
+                     data-stk-url="{% url 'payments:initiate_stk' plan.id %}">
+
+                    <span class="section-label">SECURE CHECKOUT</span>
+                    <h2>{{ plan.name }} membership</h2>
+                    <p class="auth-sub">{{ plan.tagline }}</p>
+
+                    <!-- Step 1: choose billing cycle -->
+                    <div id="stepPlan">
+                        <div class="billing-toggle billing-toggle-center">
+                            <button class="billing-btn active" id="monthlyBtn" type="button" aria-pressed="true">Monthly</button>
+                            <button class="billing-btn" id="yearlyBtn" type="button" aria-pressed="false">Yearly</button>
+                        </div>
+
+                        <div class="checkout-summary">
+                            <div>
+                                <span class="text-muted">Plan</span>
+                                <strong>{{ plan.name }}</strong>
+                            </div>
+                            <div class="text-end">
+                                <span class="text-muted">Total</span>
+                                <strong class="kes-price" id="checkoutPrice"
+                                    data-monthly="{{ plan.price_monthly }}"
+                                    data-yearly="{{ plan.price_yearly }}">KES {{ plan.price_monthly }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 mt-4">
+                            <label class="form-label">M-Pesa phone number</label>
+                            <input type="tel" id="mpesaPhone" class="form-control form-control-lg"
+                                   placeholder="e.g. 0712 345 678" maxlength="16" inputmode="tel">
+                            <div class="form-text">You will receive an STK push prompt on this number.</div>
+                        </div>
+
+                        <button class="btn btn-primary-custom btn-lg w-100" id="payBtn">
+                            <i class="bi bi-phone"></i> Pay with M-Pesa
+                        </button>
+                        <div id="payError" class="alert alert-danger d-none mt-3"></div>
+                    </div>
+
+                    <!-- Step 2: waiting for PIN -->
+                    <div id="stepWaiting" class="d-none text-center py-4">
+                        <div class="stk-spinner mb-3"><i class="bi bi-phone"></i></div>
+                        <h4>Check your phone</h4>
+                        <p class="text-muted">
+                            Enter your M-Pesa PIN on the prompt sent to
+                            <strong id="waitingPhone"></strong> to complete the payment of
+                            <strong id="waitingAmount"></strong>.
+                        </p>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div id="waitingBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                        </div>
+                        <small class="text-muted d-block mb-3">Waiting for confirmation...</small>
+                        <button class="btn btn-outline-custom btn-sm" id="checkNowBtn">
+                            <i class="bi bi-arrow-clockwise"></i> I have paid &mdash; check now
+                        </button>
+                    </div>
+
+                    <!-- Step 3: result -->
+                    <div id="stepSuccess" class="d-none text-center py-4">
+                        <div class="result-icon result-success mb-3"><i class="bi bi-check-lg"></i></div>
+                        <h4>Payment successful!</h4>
+                        <p class="text-muted">Receipt: <strong id="successReceipt"></strong></p>
+                        <p>Your <strong>{{ plan.name }}</strong> membership is now active.</p>
+                        <a href="{% url 'core:dashboard' %}" class="btn btn-primary-custom">
+                            Go to dashboard <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div id="stepFailed" class="d-none text-center py-4">
+                        <div class="result-icon result-failed mb-3"><i class="bi bi-x-lg"></i></div>
+                        <h4>Payment not completed</h4>
+                        <p class="text-muted" id="failedReason"></p>
+                        <div class="d-flex gap-2 justify-content-center">
+                            <button class="btn btn-outline-custom" id="retryBtn">Try again</button>
+                            <a href="{% url 'core:index' %}#pricing" class="btn btn-light">Back to plans</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/checkout.js' %}"></script>
+{% endblock %}

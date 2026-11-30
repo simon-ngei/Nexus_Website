@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} | Nexora{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-label">{{ job.category }}</span>
+        <h1>{{ job.title }}</h1>
+        <p>
+            <i class="bi bi-geo-alt"></i> {{ job.location }}
+            &nbsp;·&nbsp; <i class="bi bi-clock"></i> {{ job.get_job_type_display }}
+            &nbsp;·&nbsp; <i class="bi bi-building"></i> {{ job.employer.profile.company|default:job.employer.username }}
+        </p>
+    </div>
+</section>
+
+<section class="section-padding pt-4">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="detail-card">
+                    <h4>About the role</h4>
+                    <p>{{ job.description|linebreaks }}</p>
+                    {% if job.requirements %}
+                        <h4 class="mt-4">Requirements</h4>
+                        <p>{{ job.requirements|linebreaks }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="detail-card apply-card">
+                    <h4>Apply for this role</h4>
+                    {% if has_applied %}
+                        <div class="alert alert-success mb-0">
+                            <i class="bi bi-check-circle-fill"></i>
+                            You have already applied for this position.
+                        </div>
+                    {% else %}
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label">Cover letter</label>
+                                {{ form.cover_letter }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">CV (optional)</label>
+                                {{ form.cv }}
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                Submit application <i class="bi bi-send"></i>
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

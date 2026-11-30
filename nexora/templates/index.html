@@ -1,0 +1,563 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<header class="hero-section" id="home">
+
+    <div class="hero-decoration decoration-one"></div>
+    <div class="hero-decoration decoration-two"></div>
+
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR PROFESSIONAL COMMUNITY
+                </span>
+
+                <h1>
+                    Great careers
+                    begin with
+                    <span class="gradient-text">great connections.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover opportunities, connect with ambitious
+                    professionals, share ideas and build meaningful
+                    relationships that move your career forward.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary-custom btn-lg">
+                        Get started <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="#about" class="btn btn-outline-custom btn-lg">
+                        Explore Nexus
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <i class="bi bi-shield-check"></i>
+                    A community built around professional growth
+                </div>
+
+            </div>
+
+            <!-- HERO VISUAL -->
+            <div class="col-lg-6">
+
+                <div class="hero-visual">
+
+                    <div class="visual-circle circle-one"></div>
+                    <div class="visual-circle circle-two"></div>
+
+                    <div class="connection-card main-card">
+
+                        <div class="card-top">
+                            <span>Professional network</span>
+                            <i class="bi bi-three-dots"></i>
+                        </div>
+
+                        <div class="profile-preview">
+
+                            <div class="profile-avatar avatar-purple">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+
+                            <div>
+                                <h5>Build your network</h5>
+                                <p>Connect with professionals</p>
+                            </div>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <div class="connection-line"></div>
+
+                        <div class="profile-preview">
+
+                            <div class="profile-avatar avatar-orange">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+
+                            <div>
+                                <h5>Discover opportunities</h5>
+                                <p>Find your next career move</p>
+                            </div>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <div class="connection-line"></div>
+
+                        <div class="profile-preview">
+
+                            <div class="profile-avatar avatar-green">
+                                <i class="bi bi-lightbulb-fill"></i>
+                            </div>
+
+                            <div>
+                                <h5>Grow together</h5>
+                                <p>Learn and share ideas</p>
+                            </div>
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+                        <div class="card-footer-note">
+                            <i class="bi bi-stars"></i>
+                            Your next chapter starts here.
+                        </div>
+
+                    </div>
+
+                    <div class="floating-card opportunity-float">
+                        <div class="float-icon">
+                            <i class="bi bi-briefcase-fill"></i>
+                        </div>
+
+                        <div>
+                            <strong>New opportunities</strong>
+                            <small>Explore career possibilities</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card growth-float">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <strong>Grow your career</strong>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT SECTION -->
+<section class="section-padding" id="about">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">WHY NEXUS?</span>
+
+            <h2>
+                More than a network.
+                <span class="gradient-text">A place to grow.</span>
+            </h2>
+
+            <p>
+                Your professional journey deserves the right
+                connections, knowledge and opportunities.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon purple-icon">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h4>Learn</h4>
+                    <p>
+                        Access learning opportunities, workshops
+                        and insights from experienced professionals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon orange-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h4>Discover</h4>
+                    <p>
+                        Explore new ideas, share your projects
+                        and get valuable feedback.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon blue-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4>Connect</h4>
+                    <p>
+                        Build meaningful relationships with
+                        professionals and industry experts.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon green-icon">
+                        <i class="bi bi-rocket-takeoff"></i>
+                    </div>
+                    <h4>Grow</h4>
+                    <p>
+                        Discover career opportunities,
+                        mentorship and professional partnerships.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section-padding how-section" id="how-it-works">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">GETTING STARTED</span>
+
+            <h2>Three steps to a better professional future.</h2>
+
+            <p>
+                Getting started with Nexus is simple.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">
+                        <i class="bi bi-person-plus"></i>
+                    </div>
+                    <h4>Create your profile</h4>
+                    <p>
+                        Join the community and introduce
+                        yourself, your skills and your experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h4>Build connections</h4>
+                    <p>
+                        Discover professionals, employers
+                        and people who share your interests.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">
+                        <i class="bi bi-trophy"></i>
+                    </div>
+                    <h4>Discover opportunities</h4>
+                    <p>
+                        Explore opportunities and take
+                        the next step in your career.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- OPPORTUNITIES SECTION -->
+<section class="section-padding" id="opportunities">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-label">CAREER OPPORTUNITIES</span>
+
+            <h2>Find opportunities that move you forward.</h2>
+
+            <p>
+                Discover professional opportunities
+                and connect with employers.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="job-company-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+                    <span class="job-category">Technology</span>
+                    <h4>Technology careers</h4>
+                    <p>
+                        Explore software, IT, digital and
+                        technology-related opportunities.
+                    </p>
+                    <a href="{% url 'core:jobs' %}?category=Technology" class="text-link">
+                        Explore opportunities
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="job-company-icon orange-job">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                    <span class="job-category">Business</span>
+                    <h4>Business careers</h4>
+                    <p>
+                        Connect with organizations looking
+                        for business and management talent.
+                    </p>
+                    <a href="{% url 'core:jobs' %}?category=Business" class="text-link">
+                        Explore opportunities
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="job-card">
+                    <div class="job-company-icon green-job">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <span class="job-category">Professional services</span>
+                    <h4>Professional careers</h4>
+                    <p>
+                        Discover opportunities across
+                        different industries and professions.
+                    </p>
+                    <a href="{% url 'core:jobs' %}" class="text-link">
+                        Explore opportunities
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="section-padding pricing-section" id="pricing">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">MEMBERSHIP PLANS</span>
+
+            <h2>Choose your path to growth.</h2>
+
+            <p>
+                Find a membership plan that suits
+                your professional goals. Pay securely with M-Pesa.
+            </p>
+
+        </div>
+
+        <div class="billing-toggle">
+
+            <button class="billing-btn active" id="monthlyBtn" type="button" aria-pressed="true">
+                Monthly
+            </button>
+
+            <button class="billing-btn" id="yearlyBtn" type="button" aria-pressed="false">
+                Yearly
+            </button>
+
+        </div>
+
+        <div class="row g-4 mt-3 justify-content-center">
+
+            {% for plan in plans %}
+            <div class="col-lg-4">
+                <div class="pricing-card {% if plan.is_popular %}popular-plan{% endif %}">
+
+                    {% if plan.is_popular %}
+                    <span class="popular-tag">POPULAR PLAN</span>
+                    {% endif %}
+
+                    <h4>{{ plan.name }}</h4>
+
+                    <p>{{ plan.tagline }}</p>
+
+                    <div class="price">
+                        $<span class="price-value" data-monthly="{{ plan.price_monthly }}"
+                            data-yearly="{{ plan.price_yearly }}">{{ plan.price_monthly }}</span>
+                        <small class="price-period">/month</small>
+                    </div>
+
+                    <ul>
+                        {% for feature in plan.feature_list %}
+                        <li><i class="bi bi-check-circle-fill"></i> {{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="{% url 'payments:checkout' plan.id %}"
+                        class="btn {% if plan.is_popular %}btn-primary-custom{% else %}btn-outline-custom{% endif %} w-100">
+                        {{ plan.cta_text }}
+                    </a>
+
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>Membership plans are being finalized. Check back soon.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <p class="pricing-note">
+            Membership prices and benefits are provisional
+            until confirmed by the Nexus owner. Payments are
+            processed in Kenyan Shillings (KES) via M-Pesa.
+        </p>
+
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+
+            <span class="section-label">FREQUENTLY ASKED QUESTIONS</span>
+
+            <h2>Questions about Nexus?</h2>
+
+        </div>
+
+        <div class="faq-container">
+
+            <div class="accordion" id="faqAccordion">
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqOne">
+                            What is Nexus?
+                        </button>
+                    </h3>
+                    <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Nexus is a professional community designed
+                            to connect people, employers and career opportunities.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqTwo">
+                            Who can join Nexus?
+                        </button>
+                    </h3>
+                    <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Professionals, job seekers and employers
+                            can join according to the platform's membership rules.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqThree">
+                            Can employers recruit through Nexus?
+                        </button>
+                    </h3>
+                    <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes. Employer accounts can publish vacancies
+                            and discover suitable professionals.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqFour">
+                            How do I pay for a membership?
+                        </button>
+                    </h3>
+                    <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Memberships are paid with M-Pesa. At checkout,
+                            enter your Safaricom number and approve the STK
+                            prompt on your phone to activate your plan instantly.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="cta-card">
+
+            <span class="section-label">YOUR NEXT CHAPTER</span>
+
+            <h2>
+                Your future is built
+                through connections.
+            </h2>
+
+            <p>
+                Become part of a community where
+                professional growth meets opportunity.
+            </p>
+
+            <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg">
+                Join Nexus <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
