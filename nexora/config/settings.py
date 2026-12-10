@@ -1,12 +1,15 @@
 """
-Nexora project settings.
+Nexus project settings.
 Sensitive values are read from environment variables.
 Copy .env.example to .env and fill in your Daraja credentials.
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-change-me-in-production')
 DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
@@ -22,6 +25,9 @@ INSTALLED_APPS = [
     'accounts',
     'core',
     'payments',
+    'assistant',
+    'messaging',
+
 ]
 
 MIDDLEWARE = [
@@ -36,6 +42,9 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
+ALLOWED_HOSTS = ["*"]
+CSRF_TRUSTED_ORIGINS = ["https://2mg3z1sr-8000.eun1.devtunnels.ms/"]
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -47,6 +56,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'messaging.context_processors.unread_message_count',
             ],
         },
     },
@@ -99,3 +109,7 @@ DARAJA_CALLBACK_URL = os.environ.get(
     'DARAJA_CALLBACK_URL',
     'https://your-public-domain.com/payments/callback/',
 )
+# AI chat assistant (optional — works without a key using the built-in brain)
+AI_API_KEY = os.environ.get('AI_API_KEY', '')
+AI_BASE_URL = os.environ.get('AI_BASE_URL', 'https://api.openai.com/v1')
+AI_MODEL = os.environ.get('AI_MODEL', 'gpt-4o-mini')

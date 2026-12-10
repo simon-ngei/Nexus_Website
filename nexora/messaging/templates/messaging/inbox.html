@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h2 class="mb-4">My Messages</h2>
+
+    {% for conversation in conversations %}
+        <a href="{% url 'messaging:conversation' conversation.id %}"
+           class="text-decoration-none text-dark">
+
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    {% for participant in conversation.participants.all %}
+                        {% if participant != request.user %}
+                            <h5 class="mb-1">
+                                {{ participant.username }}
+                            </h5>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% with latest=conversation.messages.last %}
+                        {% if latest %}
+                            <p class="text-muted mb-0">
+                                {{ latest.sender.username }}:
+                                {{ latest.content|truncatechars:80 }}
+                            </p>
+                        {% else %}
+                            <p class="text-muted mb-0">
+                                No messages yet.
+                            </p>
+                        {% endif %}
+                    {% endwith %}
+
+                    <small class="text-muted">
+                        {{ conversation.updated_at|date:"d M Y, H:i" }}
+                    </small>
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <div class="alert alert-info">
+            You don't have any conversations yet.
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

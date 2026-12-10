@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 750px;">
+
+        <div class="card-header bg-white">
+            <h4 class="mb-0">
+                {{ other_participant.username }}
+            </h4>
+            <small class="text-muted">Private conversation</small>
+        </div>
+
+        <div class="card-body" style="min-height: 350px; max-height: 500px; overflow-y: auto;">
+
+            {% for message in messages_list %}
+                <div class="mb-3 {% if message.sender == request.user %}text-end{% endif %}">
+
+                    <div class="d-inline-block rounded p-3
+                        {% if message.sender == request.user %}
+                            bg-primary text-white
+                        {% else %}
+                            bg-light text-dark
+                        {% endif %}"
+                        style="max-width: 80%;">
+
+                        <strong>{{ message.sender.username }}</strong>
+
+                        <p class="mb-1">{{ message.content }}</p>
+
+                        <small>
+                            {{ message.created_at|date:"d M, H:i" }}
+                        </small>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-muted text-center mt-5">
+                    No messages yet. Start the conversation!
+                </p>
+            {% endfor %}
+
+        </div>
+
+        <div class="card-footer bg-white">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        name="content"
+                        class="form-control"
+                        placeholder="Write a message..."
+                        maxlength="5000"
+                        required
+                    >
+
+                    <button type="submit" class="btn btn-primary">
+                        Send
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-footer bg-white">
+            <a href="{% url 'messaging:inbox' %}"
+               class="text-decoration-none">
+                ← Back to Inbox
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -84,7 +84,7 @@ M-Pesa keys (payments will report a clear "not configured" message).
 ## Project structure
 
 ```
-nexora/
+nexus/
 ├── config/            # settings (env-driven), urls
 ├── accounts/          # registration, login, Profile
 ├── core/              # homepage, jobs, applications, dashboard

@@ -32,7 +32,12 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, .navbar-brand {
+h1,
+h2,
+h3,
+h4,
+h5,
+.navbar-brand {
     font-family: 'Bricolage Grotesque', 'Figtree', sans-serif;
     font-weight: 700;
 }
@@ -124,6 +129,13 @@ img {
     color: var(--primary);
 }
 
+.nav-actions .login-link.active {
+    color: var(--primary);
+    background: var(--bg-soft);
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
 /* ============ BUTTONS ============ */
 .btn-primary-custom {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -210,8 +222,15 @@ img {
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-22px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-22px);
+    }
 }
 
 .eyebrow {
@@ -306,7 +325,9 @@ img {
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .connection-card {
@@ -359,9 +380,17 @@ img {
     font-size: 1.1rem;
 }
 
-.avatar-purple { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
-.avatar-orange { background: linear-gradient(135deg, #f97316, #fdba74); }
-.avatar-green { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.avatar-purple {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.avatar-orange {
+    background: linear-gradient(135deg, #f97316, #fdba74);
+}
+
+.avatar-green {
+    background: linear-gradient(135deg, #16a34a, #4ade80);
+}
 
 .online-dot {
     margin-left: auto;
@@ -485,6 +514,15 @@ img {
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 100%;
+    box-shadow: 0 6px 20px rgba(23, 20, 43, 0.12);
+    border: 1px solid var(--card-border);
+}
+
 .feature-card:hover,
 .step-card:hover,
 .job-card:hover,
@@ -493,6 +531,7 @@ img {
     box-shadow: var(--shadow-md);
     border-color: rgba(139, 92, 246, .35);
 }
+
 
 .feature-icon,
 .step-icon,
@@ -507,10 +546,25 @@ img {
     margin-bottom: 20px;
 }
 
-.purple-icon { background: rgba(109, 40, 217, .12); color: var(--primary); }
-.orange-icon { background: rgba(249, 115, 22, .13); color: var(--orange); }
-.blue-icon { background: rgba(37, 99, 235, .12); color: var(--blue); }
-.green-icon { background: rgba(22, 163, 74, .12); color: var(--green); }
+.purple-icon {
+    background: rgba(109, 40, 217, .12);
+    color: var(--primary);
+}
+
+.orange-icon {
+    background: rgba(249, 115, 22, .13);
+    color: var(--orange);
+}
+
+.blue-icon {
+    background: rgba(37, 99, 235, .12);
+    color: var(--blue);
+}
+
+.green-icon {
+    background: rgba(22, 163, 74, .12);
+    color: var(--green);
+}
 
 .feature-card h4,
 .step-card h4,
@@ -546,11 +600,25 @@ img {
     color: var(--card-border);
 }
 
-.step-icon { background: rgba(109, 40, 217, .10); color: var(--primary); }
+.step-icon {
+    background: rgba(109, 40, 217, .10);
+    color: var(--primary);
+}
 
-.job-card .job-company-icon { background: rgba(109, 40, 217, .12); color: var(--primary); }
-.job-card .orange-job { background: rgba(249, 115, 22, .13); color: var(--orange); }
-.job-card .green-job { background: rgba(22, 163, 74, .13); color: var(--green); }
+.job-card .job-company-icon {
+    background: rgba(109, 40, 217, .12);
+    color: var(--primary);
+}
+
+.job-card .orange-job {
+    background: rgba(249, 115, 22, .13);
+    color: var(--orange);
+}
+
+.job-card .green-job {
+    background: rgba(22, 163, 74, .13);
+    color: var(--green);
+}
 
 .job-category {
     display: inline-block;
@@ -652,7 +720,7 @@ img {
     font-weight: 500;
 }
 
-.pricing-card > p {
+.pricing-card>p {
     color: var(--muted);
 }
 
@@ -1014,7 +1082,7 @@ img {
     transition: all .2s ease;
 }
 
-.role-option input:checked + .role-title {
+.role-option input:checked+.role-title {
     border-color: var(--primary);
     background: var(--bg-soft);
     color: var(--primary);
@@ -1047,9 +1115,20 @@ img {
     border-radius: 999px;
 }
 
-.status-active { background: rgba(22, 163, 74, .12); color: var(--green); }
-.status-pending { background: rgba(249, 115, 22, .13); color: var(--orange); }
-.status-inactive { background: rgba(100, 100, 120, .12); color: var(--muted); }
+.status-active {
+    background: rgba(22, 163, 74, .12);
+    color: var(--green);
+}
+
+.status-pending {
+    background: rgba(249, 115, 22, .13);
+    color: var(--orange);
+}
+
+.status-inactive {
+    background: rgba(100, 100, 120, .12);
+    color: var(--muted);
+}
 
 /* ============ CHECKOUT / PAYMENTS ============ */
 .checkout-summary {
@@ -1110,8 +1189,15 @@ img {
     color: #fff;
 }
 
-.result-success { background: var(--green); box-shadow: 0 10px 26px rgba(22, 163, 74, .35); }
-.result-failed { background: #dc2626; box-shadow: 0 10px 26px rgba(220, 38, 38, .30); }
+.result-success {
+    background: var(--green);
+    box-shadow: 0 10px 26px rgba(22, 163, 74, .35);
+}
+
+.result-failed {
+    background: #dc2626;
+    box-shadow: 0 10px 26px rgba(220, 38, 38, .30);
+}
 
 .payments-table th {
     font-size: .78rem;
@@ -1243,5 +1329,147 @@ img {
 
     .circle-two {
         display: none;
+    }
+}
+
+
+/* ============ AI CHAT ASSISTANT ============ */
+
+#chatFab {
+    position: fixed !important;
+    right: 22px;
+    bottom: 22px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+
+#chatFab:hover {
+    transform: scale(1.07);
+}
+
+#chatPanel {
+    position: fixed;
+    right: 22px;
+    bottom: 95px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 480px;
+    max-height: 70vh;
+    background: #fff;
+    border-radius: 16px;
+    z-index: 9999;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#chatPanel.d-none {
+    display: none !important;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: #0d6e5f;
+    color: #fff;
+}
+
+.chat-header .chat-sub {
+    opacity: .75;
+    font-size: .78rem;
+    margin-left: 6px;
+}
+
+.chat-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+#chatBody {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f4f7f6;
+}
+
+.chat-msg {
+    max-width: 82%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    font-size: .9rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.chat-msg.user {
+    margin-left: auto;
+    background: #0d6e5f;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-msg.assistant {
+    background: #fff;
+    border: 1px solid #e3e8e7;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-typing {
+    color: #8a9a97;
+    font-style: italic;
+}
+
+#chatForm {
+    display: flex;
+    border-top: 1px solid #e3e8e7;
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 13px 14px;
+    outline: none;
+}
+
+#chatForm button {
+    border: none;
+    background: none;
+    color: #0d6e5f;
+    font-size: 1.15rem;
+    padding: 0 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 575.98px) {
+    #chatFab {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    #chatPanel {
+        right: 16px;
+        bottom: 85px;
+        width: calc(100vw - 32px);
     }
 }

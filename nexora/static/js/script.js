@@ -1,4 +1,4 @@
-/* Nexora — global behaviour */
+/* Nexus — global behaviour */
 (function () {
     'use strict';
 

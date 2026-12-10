@@ -52,36 +52,77 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'core:index' %}#home">Home</a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'core:index' %}#about">About</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'core:jobs' %}">Opportunities</a>
+                        <a class="nav-link {% if request.resolver_match.url_name == 'jobs' %}active{% endif %}"
+                            href="{% url 'core:jobs' %}">Opportunities</a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'core:index' %}#how-it-works">How it works</a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'core:index' %}#pricing">Pricing</a>
                     </li>
                 </ul>
 
                 <div class="nav-actions">
+
                     {% if user.is_authenticated %}
-                    <a href="{% url 'core:dashboard' %}" class="login-link">Dashboard</a>
-                    <a href="{% url 'accounts:logout' %}" class="btn btn-outline-custom btn-sm">Log out</a>
+
+                    <!-- Dashboard -->
+                    <a href="{% url 'core:dashboard' %}"
+                        class="login-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        Dashboard
+                    </a>
+
+                    <!-- Messages icon and unread count -->
+                    <a href="{% url 'messaging:inbox' %}" class="login-link position-relative" aria-label="Messages"
+                        title="Messages">
+
+                        <i class="bi bi-chat-dots-fill fs-5"></i>
+
+                        {% if unread_message_count > 0 %}
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ unread_message_count }}
+                        </span>
+                        {% endif %}
+
+                    </a>
+
+                    <!-- Logout -->
+                    <form method="POST" action="{% url 'accounts:logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-custom btn-sm">
+                            <i class="bi bi-box-arrow-right"></i> Log out
+                        </button>
+                    </form>
+
                     {% else %}
-                    <a href="{% url 'accounts:login' %}" class="login-link">Log in</a>
+
+                    <!-- Login and registration -->
+                    <a href="{% url 'accounts:login' %}" class="login-link">
+                        Log in
+                    </a>
+
                     <a href="{% url 'accounts:register' %}" class="btn btn-primary-custom">
                         Join Nexus <i class="bi bi-arrow-up-right"></i>
                     </a>
+
                     {% endif %}
+
                 </div>
 
             </div>
         </div>
     </nav>
 
+    <!-- DJANGO MESSAGES -->
     {% if messages %}
     <div class="container messages-container">
         {% for message in messages %}
@@ -93,11 +134,11 @@
     </div>
     {% endif %}
 
+    <!-- MAIN CONTENT -->
     {% block content %}{% endblock %}
 
     <!-- FOOTER -->
     <footer class="footer">
-
         <div class="container">
 
             <div class="row g-4">
@@ -138,6 +179,7 @@
                     <ul>
                         {% if user.is_authenticated %}
                         <li><a href="{% url 'core:dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'messaging:inbox' %}">Messages</a></li>
                         <li><a href="{% url 'payments:history' %}">Payments</a></li>
                         <li><a href="{% url 'accounts:logout' %}">Log out</a></li>
                         {% else %}
@@ -179,7 +221,6 @@
             </div>
 
         </div>
-
     </footer>
 
     <!-- Bootstrap JavaScript -->
@@ -188,6 +229,162 @@
     <!-- Custom JavaScript -->
     <script src="{% static 'js/script.js' %}"></script>
     {% block extra_js %}{% endblock %}
+
+    <!-- AI Assistant -->
+    <button id="chatFab" aria-label="Chat with Nia">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <div id="chatPanel" class="d-none">
+
+        <div class="chat-header">
+            <div>
+                <strong>Nia</strong>
+                <span class="chat-sub">Nexus Assistant</span>
+            </div>
+
+            <button id="chatClose" aria-label="Close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div id="chatBody"></div>
+
+        <form id="chatForm">
+            {% csrf_token %}
+
+            <input type="text" id="chatInput" name="text" maxlength="2000"
+                placeholder="Ask Nexus anything about your career..." autocomplete="off" required>
+
+            <button type="submit" aria-label="Send">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </form>
+
+    </div>
+
+    <!-- AI Assistant JavaScript -->
+    <script>
+        (function () {
+            const fab = document.getElementById('chatFab');
+            const panel = document.getElementById('chatPanel');
+            const body = document.getElementById('chatBody');
+            const form = document.getElementById('chatForm');
+            const input = document.getElementById('chatInput');
+            const closeBtn = document.getElementById('chatClose');
+
+            const csrf = form.querySelector(
+                '[name=csrfmiddlewaretoken]'
+            ).value;
+
+            const render = (role, message) => {
+                const div = document.createElement('div');
+                div.className = `chat-msg ${role}`;
+                div.textContent = message;
+                body.appendChild(div);
+                body.scrollTop = body.scrollHeight;
+            };
+
+            let loaded = false;
+
+            async function openAssistant() {
+                panel.classList.remove('d-none');
+
+                if (!loaded) {
+                    loaded = true;
+
+                    render(
+                        'assistant',
+                        "Hello! Welcome to Nexus Career Assistant. How can I help you today?"
+                    );
+
+                    try {
+                        const response = await fetch('/assistant/history/');
+                        const data = await response.json();
+
+                        if (data.ok) {
+                            body.innerHTML = '';
+
+                            data.messages.forEach(message => {
+                                render(message.role, message.content);
+                            });
+                        }
+                    } catch (error) {
+                        console.error('History error:', error);
+                    }
+                }
+
+                input.focus();
+            }
+
+            fab.addEventListener('click', () => {
+                if (panel.classList.contains('d-none')) {
+                    openAssistant();
+                } else {
+                    panel.classList.add('d-none');
+                }
+            });
+
+            closeBtn.addEventListener('click', () => {
+                panel.classList.add('d-none');
+            });
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+
+                const message = input.value.trim();
+
+                if (!message) return;
+
+                render('user', message);
+
+                input.value = '';
+                input.disabled = true;
+
+                const waiting = document.createElement('div');
+                waiting.className = 'chat-msg assistant';
+                waiting.textContent = 'Nexus is thinking...';
+                body.appendChild(waiting);
+
+                try {
+                    const response = await fetch('/assistant/chat/', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrf
+                        },
+                        body: new URLSearchParams({
+                            text: message
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    waiting.remove();
+
+                    if (!response.ok || !data.ok) {
+                        throw new Error(data.error || 'Something went wrong.');
+                    }
+
+                    render('assistant', data.reply);
+
+                } catch (error) {
+                    waiting.remove();
+
+                    render(
+                        'assistant',
+                        'Sorry, I could not process your request. Please try again.'
+                    );
+
+                    console.error('Assistant error:', error);
+
+                } finally {
+                    input.disabled = false;
+                    input.focus();
+                }
+            });
+        })();
+    </script>
+
 </body>
 
 </html>

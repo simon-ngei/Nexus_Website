@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+        <div class="card-body p-4">
+            <h3>Start a Conversation</h3>
+
+            <p class="text-muted">
+                You are about to start a conversation with
+                <strong>{{ recipient.username }}</strong>.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-primary">
+                    Open Conversation
+                </button>
+
+                <a href="{% url 'core:dashboard' %}"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

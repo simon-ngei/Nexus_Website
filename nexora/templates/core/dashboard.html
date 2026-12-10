@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Dashboard | Nexora{% endblock %}
+{% block title %}Dashboard | Nexus{% endblock %}
 
 {% block content %}
 <section class="page-hero">
@@ -24,14 +24,17 @@
             <div class="col-lg-5">
                 <div class="detail-card h-100">
                     <h4><i class="bi bi-person-circle"></i> My profile</h4>
+                    {% if user.profile.avatar %}
+                    <img src="{{ user.profile.avatar.url }}" alt="Avatar" class="avatar-preview">
+                    {% endif %}
                     <form method="post" enctype="multipart/form-data">
                         {% csrf_token %}
                         {% for field in form %}
-                            <div class="mb-3">
-                                <label class="form-label">{{ field.label }}</label>
-                                {{ field }}
-                                {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
-                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}
+                        </div>
                         {% endfor %}
                         <button type="submit" class="btn btn-primary-custom w-100">Save profile</button>
                     </form>
@@ -39,7 +42,7 @@
             </div>
 
             <div class="col-lg-7">
-                <div class="row g-4">
+                <div class="row g-3">
 
                     <!-- Membership -->
                     <div class="col-12">
@@ -49,27 +52,30 @@
                                 <a href="{% url 'core:index' %}#pricing" class="text-link">Upgrade</a>
                             </div>
                             {% if subscriptions %}
-                                {% for sub in subscriptions %}
-                                <div class="subscription-row">
-                                    <div>
-                                        <strong>{{ sub.plan.name }}</strong>
-                                        <small>${{ sub.amount }} · {{ sub.get_billing_cycle_display }}</small>
-                                    </div>
-                                    <div class="text-end">
-                                        {% if sub.is_active %}
-                                            <span class="status-pill status-active">Active until {{ sub.ends_at|date:'d M Y' }}</span>
-                                        {% elif sub.status == 'pending' %}
-                                            <span class="status-pill status-pending">Pending</span>
-                                            <a href="{% url 'payments:cancel_subscription' sub.pk %}" class="small d-block">Cancel</a>
-                                        {% else %}
-                                            <span class="status-pill status-inactive">{{ sub.get_status_display }}</span>
-                                        {% endif %}
-                                    </div>
+                            {% for sub in subscriptions %}
+                            <div class="subscription-row">
+                                <div>
+                                    <strong>{{ sub.plan.name }}</strong>
+                                    <small>${{ sub.amount }} · {{ sub.get_billing_cycle_display }}</small>
                                 </div>
-                                {% endfor %}
+                                <div class="text-end">
+                                    {% if sub.is_active %}
+                                    <span class="status-pill status-active">Active until {{ sub.ends_at|date:'d M Y'
+                                        }}</span>
+                                    {% elif sub.status == 'pending' %}
+                                    <span class="status-pill status-pending">Pending</span>
+                                    <a href="{% url 'payments:cancel_subscription' sub.pk %}"
+                                        class="small d-block">Cancel</a>
+                                    {% else %}
+                                    <span class="status-pill status-inactive">{{ sub.get_status_display }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
                             {% else %}
-                                <p class="text-muted mb-0">No membership yet.
-                                    <a href="{% url 'core:index' %}#pricing">Choose a plan</a> to unlock premium features.</p>
+                            <p class="text-muted mb-0">No membership yet.
+                                <a href="{% url 'core:index' %}#pricing">Choose a plan</a> to unlock premium features.
+                            </p>
                             {% endif %}
                         </div>
                     </div>
@@ -85,19 +91,21 @@
                                 </a>
                             </div>
                             {% if posted_jobs %}
-                                {% for job in posted_jobs %}
-                                <div class="subscription-row">
-                                    <div>
-                                        <a href="{% url 'core:job_detail' job.pk %}"><strong>{{ job.title }}</strong></a>
-                                        <small>{{ job.location }} · {{ job.applications.count }} application{{ job.applications.count|pluralize }}</small>
-                                    </div>
-                                    <span class="status-pill {% if job.is_active %}status-active{% else %}status-inactive{% endif %}">
-                                        {% if job.is_active %}Open{% else %}Closed{% endif %}
-                                    </span>
+                            {% for job in posted_jobs %}
+                            <div class="subscription-row">
+                                <div>
+                                    <a href="{% url 'core:job_detail' job.pk %}"><strong>{{ job.title }}</strong></a>
+                                    <small>{{ job.location }} · {{ job.applications.count }} application{{
+                                        job.applications.count|pluralize }}</small>
                                 </div>
-                                {% endfor %}
+                                <span
+                                    class="status-pill {% if job.is_active %}status-active{% else %}status-inactive{% endif %}">
+                                    {% if job.is_active %}Open{% else %}Closed{% endif %}
+                                </span>
+                            </div>
+                            {% endfor %}
                             {% else %}
-                                <p class="text-muted mb-0">You have not posted any opportunities yet.</p>
+                            <p class="text-muted mb-0">You have not posted any opportunities yet.</p>
                             {% endif %}
                         </div>
                     </div>
@@ -106,17 +114,17 @@
                         <div class="detail-card">
                             <h4><i class="bi bi-inbox"></i> Applications received</h4>
                             {% if received %}
-                                {% for app in received %}
-                                <div class="subscription-row">
-                                    <div>
-                                        <strong>{{ app.applicant.get_full_name|default:app.applicant.username }}</strong>
-                                        <small>for {{ app.job.title }} · {{ app.created_at|date:'d M Y' }}</small>
-                                    </div>
-                                    <span class="status-pill status-pending">{{ app.get_status_display }}</span>
+                            {% for app in received %}
+                            <div class="subscription-row">
+                                <div>
+                                    <strong>{{ app.applicant.get_full_name|default:app.applicant.username }}</strong>
+                                    <small>for {{ app.job.title }} · {{ app.created_at|date:'d M Y' }}</small>
                                 </div>
-                                {% endfor %}
+                                <span class="status-pill status-pending">{{ app.get_status_display }}</span>
+                            </div>
+                            {% endfor %}
                             {% else %}
-                                <p class="text-muted mb-0">No applications received yet.</p>
+                            <p class="text-muted mb-0">No applications received yet.</p>
                             {% endif %}
                         </div>
                     </div>
@@ -125,20 +133,22 @@
                         <div class="detail-card">
                             <h4><i class="bi bi-send"></i> My applications</h4>
                             {% if applications %}
-                                {% for app in applications %}
-                                <div class="subscription-row">
-                                    <div>
-                                        <a href="{% url 'core:job_detail' app.job.pk %}"><strong>{{ app.job.title }}</strong></a>
-                                        <small>{{ app.job.employer.profile.company|default:app.job.employer.username }} · {{ app.created_at|date:'d M Y' }}</small>
-                                    </div>
-                                    <span class="status-pill status-pending">{{ app.get_status_display }}</span>
+                            {% for app in applications %}
+                            <div class="subscription-row">
+                                <div>
+                                    <a href="{% url 'core:job_detail' app.job.pk %}"><strong>{{ app.job.title
+                                            }}</strong></a>
+                                    <small>{{ app.job.employer.profile.company|default:app.job.employer.username }} · {{
+                                        app.created_at|date:'d M Y' }}</small>
                                 </div>
-                                {% endfor %}
+                                <span class="status-pill status-pending">{{ app.get_status_display }}</span>
+                            </div>
+                            {% endfor %}
                             {% else %}
-                                <p class="text-muted mb-0">
-                                    No applications yet.
-                                    <a href="{% url 'core:jobs' %}">Browse opportunities</a>
-                                </p>
+                            <p class="text-muted mb-0">
+                                No applications yet.
+                                <a href="{% url 'core:jobs' %}">Browse opportunities</a>
+                            </p>
                             {% endif %}
                         </div>
                     </div>

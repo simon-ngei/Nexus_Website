@@ -8,6 +8,8 @@ urlpatterns = [
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls', namespace="accounts")),
     path('payments/', include('payments.urls', namespace="payments")),
+    path('assistant/', include('assistant.urls')),
+    path('messages/', include('messaging.urls', namespace='messaging')),
 ]
 
 if settings.DEBUG:

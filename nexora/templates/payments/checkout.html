@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Checkout | Nexora{% endblock %}
+{% block title %}Checkout | Nexus{% endblock %}
 
 {% block content %}
 <section class="auth-section">
@@ -8,8 +8,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-6">
 
-                <div class="auth-card" id="checkoutCard"
-                     data-stk-url="{% url 'payments:initiate_stk' plan.id %}">
+                <div class="auth-card" id="checkoutCard" data-stk-url="{% url 'payments:initiate_stk' plan.id %}">
 
                     <span class="section-label">SECURE CHECKOUT</span>
                     <h2>{{ plan.name }} membership</h2>
@@ -18,8 +17,10 @@
                     <!-- Step 1: choose billing cycle -->
                     <div id="stepPlan">
                         <div class="billing-toggle billing-toggle-center">
-                            <button class="billing-btn active" id="monthlyBtn" type="button" aria-pressed="true">Monthly</button>
-                            <button class="billing-btn" id="yearlyBtn" type="button" aria-pressed="false">Yearly</button>
+                            <button class="billing-btn active" id="monthlyBtn" type="button"
+                                aria-pressed="true">Monthly</button>
+                            <button class="billing-btn" id="yearlyBtn" type="button"
+                                aria-pressed="false">Yearly</button>
                         </div>
 
                         <div class="checkout-summary">
@@ -29,16 +30,15 @@
                             </div>
                             <div class="text-end">
                                 <span class="text-muted">Total</span>
-                                <strong class="kes-price" id="checkoutPrice"
-                                    data-monthly="{{ plan.price_monthly }}"
-                                    data-yearly="{{ plan.price_yearly }}">KES {{ plan.price_monthly }}</strong>
+                                <strong class="$-price" id="checkoutPrice" data-monthly="{{ plan.price_monthly }}"
+                                    data-yearly="{{ plan.price_yearly }}">$ {{ plan.price_monthly }}</strong>
                             </div>
                         </div>
 
                         <div class="mb-3 mt-4">
                             <label class="form-label">M-Pesa phone number</label>
                             <input type="tel" id="mpesaPhone" class="form-control form-control-lg"
-                                   placeholder="e.g. 0712 345 678" maxlength="16" inputmode="tel">
+                                placeholder="e.g. 0712 345 678" maxlength="16" inputmode="tel">
                             <div class="form-text">You will receive an STK push prompt on this number.</div>
                         </div>
 
@@ -58,7 +58,8 @@
                             <strong id="waitingAmount"></strong>.
                         </p>
                         <div class="progress mb-3" style="height: 6px;">
-                            <div id="waitingBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                            <div id="waitingBar" class="progress-bar progress-bar-striped progress-bar-animated"
+                                style="width: 100%"></div>
                         </div>
                         <small class="text-muted d-block mb-3">Waiting for confirmation...</small>
                         <button class="btn btn-outline-custom btn-sm" id="checkNowBtn">

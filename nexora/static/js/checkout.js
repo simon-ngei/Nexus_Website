@@ -1,4 +1,4 @@
-/* Nexora — M-Pesa STK Push checkout flow */
+/* Nexus — M-Pesa STK Push checkout flow */
 (function () {
     'use strict';
 

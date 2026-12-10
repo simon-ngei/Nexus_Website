@@ -41,13 +41,13 @@ PLANS = [
 
 DEMO_JOBS = [
     ('Senior Django Developer', 'Technology', 'Nairobi, Kenya', 'full-time',
-     'Build and scale the Nexora platform using Django, PostgreSQL and modern web standards.',
+     'Build and scale the Nexus platform using Django, PostgreSQL and modern web standards.',
      '3+ years with Django\nExperience with payment integrations (M-Pesa Daraja is a plus)'),
     ('Digital Marketing Manager', 'Business', 'Mombasa, Kenya', 'full-time',
      'Lead campaigns that grow our professional community across East Africa.',
      '2+ years in digital marketing\nExperience with community growth'),
     ('Product Designer', 'Technology', 'Remote', 'remote',
-     'Design delightful experiences for professionals and employers on Nexora.',
+     'Design delightful experiences for professionals and employers on Nexus.',
      'Strong Figma skills\nA portfolio of shipped products'),
 ]
 
@@ -67,16 +67,16 @@ class Command(BaseCommand):
                 self.stdout.write(f'Updated plan: {plan.name}')
 
         employer_user, created = User.objects.get_or_create(
-            username='nexora_demo',
-            defaults={'email': 'demo@nexora.co.ke', 'first_name': 'Nexora', 'last_name': 'Demo'},
+            username='nexus_demo',
+            defaults={'email': 'demo@nexus.co.ke', 'first_name': 'Nexus', 'last_name': 'Demo'},
         )
         if created:
             employer_user.set_password('DemoPass123!')
             employer_user.save()
             employer_user.profile.role = 'employer'
-            employer_user.profile.company = 'Nexora Ltd'
+            employer_user.profile.company = 'Nexus Ltd'
             employer_user.profile.save()
-            self.stdout.write(self.style.SUCCESS('Created demo employer: nexora_demo / DemoPass123!'))
+            self.stdout.write(self.style.SUCCESS('Created demo employer: nexus_demo / DemoPass123!'))
 
         for title, category, location, job_type, description, requirements in DEMO_JOBS:
             job, created = JobPost.objects.get_or_create(

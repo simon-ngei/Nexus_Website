@@ -51,8 +51,8 @@ def initiate_stk(request, plan_id):
         data = stk_push(
             phone=phone,
             amount=amount,
-            account_reference=f'NEXORA{plan.pk}',
-            transaction_desc=f'Nexora {plan.name}',
+            account_reference=f'NEXUS{plan.pk}',
+            transaction_desc=f'Nexus {plan.name}',
         )
     except DarajaError as exc:
         payment.mark_failed(-1, str(exc))
