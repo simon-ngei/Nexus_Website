@@ -20,13 +20,20 @@ def has_active_subscription(user, audience):
         ends_at__gt=timezone.now()
     ).exists()
 
-
 def index(request):
     plans = Plan.objects.all()
 
+    print("DEBUG: DATABASE PLAN COUNT:", plans.count())
+    print("DEBUG: DATABASE PLANS:", list(
+        plans.values("name", "audience")
+    ))
+
     if request.user.is_authenticated:
         role = request.user.profile.role
+        print("DEBUG: USER ROLE:", role)
         plans = plans.filter(audience=role)
+
+    print("DEBUG: FINAL PLANS COUNT:", plans.count())
 
     return render(request, 'index.html', {'plans': plans})
 
