@@ -12,6 +12,7 @@ from payments.models import Plan
 PLANS = [
     {
         'name': 'Explorer',
+        'audience': 'professional',
         'tagline': 'For people starting their journey.',
         'cta_text': 'Get started',
         'price_monthly': 9,
@@ -21,6 +22,7 @@ PLANS = [
     },
     {
         'name': 'Professional',
+        'audience': 'professional',
         'tagline': 'For career and professional growth.',
         'cta_text': 'Choose Professional',
         'price_monthly': 29,
@@ -30,6 +32,7 @@ PLANS = [
     },
     {
         'name': 'Employer',
+        'audience': 'employer',
         'tagline': 'For businesses looking for talent.',
         'cta_text': 'Start hiring',
         'price_monthly': 99,
