@@ -36,6 +36,16 @@
                         <i class="bi bi-check-circle-fill"></i>
                         You have already applied for this position.
                     </div>
+
+                    {% elif not is_professional_member %}
+                    <div class="alert alert-info mb-3">
+                        <i class="bi bi-lock-fill"></i>
+                        Upgrade to the Professional plan to apply for this opportunity.
+                    </div>
+                    <a href="{% url 'core:index' %}" class="btn btn-primary-custom w-100">
+                        Upgrade Membership
+                    </a>
+
                     {% else %}
                     <form method="post" enctype="multipart/form-data">
                         {% csrf_token %}

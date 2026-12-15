@@ -35,3 +35,21 @@ class Message(models.Model):
 
     def __str__(self):
         return f"Message from {self.sender}"
+
+class HiddenMessage(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='hidden_messages'
+    )
+    message = models.ForeignKey(
+        Message,
+        on_delete=models.CASCADE,
+        related_name='hidden_for_users'
+    )
+
+    class Meta:
+        unique_together = ('user', 'message')
+
+    def __str__(self):
+        return f"Message {self.message.id} hidden for {self.user}"

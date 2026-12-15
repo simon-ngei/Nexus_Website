@@ -1,47 +1,112 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container py-5">
-    <h2 class="mb-4">My Messages</h2>
+<div class="container" style="padding-top: 110px; padding-bottom: 50px;"></div>
 
-    {% for conversation in conversations %}
-        <a href="{% url 'messaging:conversation' conversation.id %}"
-           class="text-decoration-none text-dark">
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+        <h2 class="fw-bold mb-1" style="color: #6d28d9;">
+            <i class="bi bi-chat-dots-fill me-2"></i>My Messages
+        </h2>
+        <p class="text-muted mb-0">Connect and communicate with your network.</p>
+    </div>
 
-            <div class="card mb-3 shadow-sm">
-                <div class="card-body">
+    <a href="{% url 'messaging:find_members' %}" class="btn text-white rounded-pill px-4 py-2"
+        style="background: #6d28d9;">
+        <i class="bi bi-person-plus-fill me-2"></i>New Message
+    </a>
+</div>
+
+<div class="mb-3" style="height: 3px; width: 65px; background: #f97316; border-radius: 5px;"></div>
+
+{% for conversation in conversations %}
+
+<a href="{% url 'messaging:conversation' conversation.id %}" class="text-decoration-none text-dark">
+
+    <div class="card mb-3 border-0 shadow-sm nexus-conversation-card" style="border-radius: 14px;">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                    style="width: 48px; height: 48px; background: #ede9fe; color: #6d28d9;">
+                    <i class="bi bi-person-fill fs-4"></i>
+                </div>
+
+                <div class="flex-grow-1 overflow-hidden">
+
                     {% for participant in conversation.participants.all %}
-                        {% if participant != request.user %}
-                            <h5 class="mb-1">
-                                {{ participant.username }}
-                            </h5>
-                        {% endif %}
+                    {% if participant != request.user %}
+                    <h5 class="fw-bold mb-1">
+                        {{ participant.username }}
+                    </h5>
+                    {% endif %}
                     {% endfor %}
 
                     {% with latest=conversation.messages.last %}
-                        {% if latest %}
-                            <p class="text-muted mb-0">
-                                {{ latest.sender.username }}:
-                                {{ latest.content|truncatechars:80 }}
-                            </p>
-                        {% else %}
-                            <p class="text-muted mb-0">
-                                No messages yet.
-                            </p>
-                        {% endif %}
+                    {% if latest %}
+                    <p class="text-muted mb-1 text-truncate">
+                        <strong>{{ latest.sender.username }}:</strong>
+                        {{ latest.content|truncatechars:80 }}
+                    </p>
+                    {% else %}
+                    <p class="text-muted mb-1">No messages yet.</p>
+                    {% endif %}
                     {% endwith %}
 
                     <small class="text-muted">
+                        <i class="bi bi-clock me-1"></i>
                         {{ conversation.updated_at|date:"d M Y, H:i" }}
                     </small>
+
                 </div>
+
+                <div class="text-end">
+                    <i class="bi bi-chevron-right" style="color: #6d28d9;"></i>
+                </div>
+
             </div>
-        </a>
-    {% empty %}
-        <div class="alert alert-info">
-            You don't have any conversations yet.
+
         </div>
-    {% endfor %}
+    </div>
+
+</a>
+
+{% empty %}
+
+<div class="card border-0 shadow-sm text-center p-5" style="border-radius: 16px;">
+
+    <i class="bi bi-chat-square-text" style="font-size: 50px; color: #6d28d9;"></i>
+
+    <h5 class="fw-bold mt-3">No conversations yet</h5>
+
+    <p class="text-muted">
+        Start connecting with professionals on Nexus.
+    </p>
+
+    <div>
+        <a href="{% url 'messaging:find_members' %}" class="btn text-white rounded-pill px-4"
+            style="background: #6d28d9;">
+            <i class="bi bi-plus-lg me-1"></i>Start a Conversation
+        </a>
+    </div>
+
 </div>
+
+{% endfor %}
+
+</div>
+
+<style>
+    .nexus-conversation-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nexus-conversation-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(109, 40, 217, 0.12) !important;
+    }
+</style>
+
 {% endblock %}

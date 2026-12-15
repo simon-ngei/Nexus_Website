@@ -1473,3 +1473,110 @@ img {
         width: calc(100vw - 32px);
     }
 }
+
+/* =================================
+   NEXUS MESSAGING DESIGN
+================================= */
+
+.nexus-chat-card {
+    max-width: 680px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.nexus-chat-header {
+    background: #6d28d9;
+    color: white;
+    padding: 22px;
+}
+
+.nexus-chat-body {
+    min-height: 250px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 18px;
+    background: #f8f7fc;
+}
+
+
+.nexus-message-row {
+    display: flex;
+    margin-bottom: 18px;
+}
+
+.nexus-message-row.sent {
+    justify-content: flex-end;
+}
+
+.nexus-message-row.received {
+    justify-content: flex-start;
+}
+
+.nexus-message-bubble {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+}
+
+.nexus-message-bubble.sent {
+    background: #6d28d9;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.nexus-message-bubble.received {
+    background: white;
+    color: #333;
+    border: 1px solid #eee;
+    border-bottom-left-radius: 4px;
+}
+
+.nexus-message-time {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.nexus-chat-footer {
+    background: white;
+    padding: 18px;
+    border-top: 1px solid #eee;
+}
+
+.nexus-chat-input {
+    border-radius: 10px 0 0 10px !important;
+    padding: 12px;
+}
+
+.nexus-chat-send {
+    background: #f97316;
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 0 10px 10px 0 !important;
+}
+
+.nexus-chat-send:hover {
+    background: #ea580c;
+    color: white;
+}
+
+.nexus-chat-delete {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+@media (max-width: 576px) {
+    .nexus-message-bubble {
+        max-width: 90%;
+    }
+
+    .nexus-chat-body {
+        padding: 15px;
+    }
+}

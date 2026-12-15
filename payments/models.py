@@ -6,7 +6,15 @@ from django.utils import timezone
 
 
 class Plan(models.Model):
+    class Audience(models.TextChoices):
+        PROFESSIONAL = 'professional', 'Professional'
+        EMPLOYER = 'employer', 'Employer'
     name = models.CharField(max_length=60)
+    audience = models.CharField(
+        max_length=20,
+        choices=Audience.choices,
+        default=Audience.PROFESSIONAL
+    )
     tagline = models.CharField(max_length=160)
     cta_text = models.CharField(max_length=60, default='Get started')
     price_monthly = models.PositiveIntegerField(default=0)

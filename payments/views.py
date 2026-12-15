@@ -15,6 +15,16 @@ from .models import Payment, Plan, Subscription
 @login_required
 def checkout(request, plan_id):
     plan = get_object_or_404(Plan, pk=plan_id)
+
+    user_role = request.user.profile.role
+
+    if plan.audience != user_role:
+        messages.error(
+            request,
+            'This subscription plan is not available for your account type.'
+        )
+        return redirect('core:index')
+
     return render(request, 'payments/checkout.html', {'plan': plan})
 
 
@@ -23,6 +33,15 @@ def checkout(request, plan_id):
 def initiate_stk(request, plan_id):
     """AJAX endpoint: create the subscription + payment and trigger the STK Push."""
     plan = get_object_or_404(Plan, pk=plan_id)
+
+    user_role = request.user.profile.role
+
+    if plan.audience != user_role:
+        return JsonResponse({
+            'ok': False,
+            'error': 'This subscription plan is not available for your account type.'
+        }, status=403)
+
     billing = request.POST.get('billing', Subscription.Billing.MONTHLY)
     if billing not in (Subscription.Billing.MONTHLY, Subscription.Billing.YEARLY):
         billing = Subscription.Billing.MONTHLY
