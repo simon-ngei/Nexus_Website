@@ -63,9 +63,6 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
-ALLOWED_HOSTS = ["*"]
-CSRF_TRUSTED_ORIGINS = ["https://2mg3z1sr-8000.eun1.devtunnels.ms/"]
-
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
